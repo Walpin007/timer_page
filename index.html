@@ -2,33 +2,53 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <title>모래시계 타이머</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>리얼 모래시계 타이머</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app">
+  <main class="app">
     <h1>모래시계 타이머</h1>
+    <p class="guide">예: 10분, 1시간 30분, 90초, 01:30</p>
 
-    <p class="guide">
-      예: 10분, 1시간 30분, 90초, 01:30
-    </p>
+    <input id="timerInput" type="text" placeholder="시간을 입력하세요" />
 
-    <input
-      id="timerInput"
-      type="text"
-      placeholder="타이머 시간을 입력하세요"
-    />
-
-    <button id="startBtn">시작</button>
-    <button id="resetBtn">초기화</button>
-
-    <div class="hourglass">
-      <div class="top-sand" id="topSand"></div>
-      <div class="bottom-sand" id="bottomSand"></div>
+    <div class="buttons">
+      <button id="startBtn">시작</button>
+      <button id="resetBtn">초기화</button>
     </div>
 
+    <section class="hourglass-wrap" id="hourglassWrap">
+      <div class="wood top"></div>
+
+      <div class="hourglass" id="hourglass">
+        <div class="glass-shine"></div>
+
+        <div class="top-chamber">
+          <div class="top-sand" id="topSand"></div>
+        </div>
+
+        <div class="neck">
+          <div class="falling-sand" id="fallingSand"></div>
+        </div>
+
+        <div class="bottom-chamber">
+          <div class="sand-pile" id="bottomSand"></div>
+        </div>
+
+        <div class="grain g1"></div>
+        <div class="grain g2"></div>
+        <div class="grain g3"></div>
+        <div class="grain g4"></div>
+        <div class="grain g5"></div>
+        <div class="grain g6"></div>
+      </div>
+
+      <div class="wood bottom"></div>
+    </section>
+
     <div id="timeText">00:00</div>
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>

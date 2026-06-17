@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>모래시계 타이머</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>모래시계 타이머</h1>
+
+    <p class="guide">
+      예: 10분, 1시간 30분, 90초, 01:30
+    </p>
+
+    <input
+      id="timerInput"
+      type="text"
+      placeholder="타이머 시간을 입력하세요"
+    />
+
+    <button id="startBtn">시작</button>
+    <button id="resetBtn">초기화</button>
+
+    <div class="hourglass">
+      <div class="top-sand" id="topSand"></div>
+      <div class="bottom-sand" id="bottomSand"></div>
+    </div>
+
+    <div id="timeText">00:00</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

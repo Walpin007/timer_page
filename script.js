@@ -90,9 +90,7 @@ function resetSandToTop() {
 
 function flipHourglass() {
   hourglassWrap.classList.remove("flipping");
-
   void hourglassWrap.offsetWidth;
-
   hourglassWrap.classList.add("flipping");
 
   return new Promise((resolve) => {

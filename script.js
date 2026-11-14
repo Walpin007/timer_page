@@ -2,10 +2,10 @@ import { STATE_KEY, PREFS_KEY, parseTime, formatTime, idleState, remaining, adva
 
 const $ = id => document.getElementById(id);
 const themes = {
-  bath: { eyebrow: 'SPLISH, SPLASH!', title: '첨벙첨벙, 목욕 시간', description: '오리와 함께, 즐겁게 기다려요.', note: '모래가 내려오면<br/>뽀득뽀득 마무리!', running: '오리와 첨벙첨벙', ending: '이제 슬슬 마무리해 볼까요?', done: '참 잘했어요. 목욕 끝!', after: '이제 포근한 수건을 만날 시간이에요.' },
-  ocean: { eyebrow: 'UNDER THE LITTLE SEA', title: '두둥실, 바닷속 여행', description: '물고기와 함께, 천천히 흘러가요.', note: '작은 물고기와<br/>함께 세어요', running: '물고기와 두둥실', ending: '우리 여행이 곧 끝나요', done: '즐거운 바닷속 여행 끝!', after: '물고기 친구에게 안녕 인사해요.' },
-  night: { eyebrow: 'A MOMENT UNDER THE STARS', title: '반짝반짝, 별빛 시간', description: '하루의 속도를 조금 늦춰 볼까요?', note: '고요한 밤에도<br/>시간은 차곡차곡', running: '별빛 아래 쉬는 중', ending: '곧 별빛 시간이 끝나요', done: '편안한 시간이었나요?', after: '천천히 숨을 쉬고, 다음 순간을 맞아요.' },
-  classic: { eyebrow: 'SLOW DOWN, STAY HERE', title: '차곡차곡, 나만의 시간', description: '모래 한 알, 작은 순간에 집중해요.', note: '서두르지 않고<br/>한 알씩, 차곡차곡', running: '지금 이 순간에 집중', ending: '마지막 모래가 내려와요', done: '오늘의 집중, 잘 마쳤어요!', after: '잠시 기지개를 켜고 쉬어 가세요.' }
+  bath: { title: '첨벙첨벙, 목욕 시간', description: '오리와 함께, 즐겁게 기다려요.', running: '오리와 첨벙첨벙', ending: '이제 슬슬 마무리해 볼까요?', done: '참 잘했어요. 목욕 끝!', after: '이제 포근한 수건을 만날 시간이에요.' },
+  ocean: { title: '두둥실, 바닷속 여행', description: '물고기와 함께, 천천히 흘러가요.', running: '물고기와 두둥실', ending: '우리 여행이 곧 끝나요', done: '즐거운 바닷속 여행 끝!', after: '물고기 친구에게 안녕 인사해요.' },
+  night: { title: '반짝반짝, 별빛 시간', description: '하루의 속도를 조금 늦춰 볼까요?', running: '별빛 아래 쉬는 중', ending: '곧 별빛 시간이 끝나요', done: '편안한 시간이었나요?', after: '천천히 숨을 쉬고, 다음 순간을 맞아요.' },
+  classic: { title: '차곡차곡, 나만의 시간', description: '모래 한 알, 작은 순간에 집중해요.', running: '지금 이 순간에 집중', ending: '마지막 모래가 내려와요', done: '오늘의 집중, 잘 마쳤어요!', after: '잠시 기지개를 켜고 쉬어 가세요.' }
 };
 let storageWarning = false;
 function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
@@ -49,15 +49,13 @@ function savePreferences() { write(PREFS_KEY, preferences); }
 function applyPreferences() {
   const theme = themes[preferences.theme];
   document.body.dataset.theme = preferences.theme;
-  $('themeEyebrow').textContent = theme.eyebrow;
   $('themeTitle').textContent = theme.title;
   $('themeDescription').textContent = theme.description;
-  $('sceneNote').innerHTML = theme.note; // Only our fixed local theme strings.
   $('finishedTitle').textContent = theme.done;
   $('finishedDescription').textContent = theme.after;
   document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preferences.theme)));
-  $('soundBtn').setAttribute('aria-pressed', String(preferences.sound));
-  $('soundBtn').setAttribute('aria-label', preferences.sound ? '종료 소리 끄기' : '종료 소리 켜기');
+  $('soundToggle').checked = preferences.sound;
+  $('soundStatus').textContent = preferences.sound ? '끝나면 부드러운 소리로 알려요' : '종료 소리가 꺼져 있어요';
   $('wakeToggle').checked = preferences.wake;
   document.querySelector('meta[name="theme-color"]').content = { bath: '#f6f5ed', ocean: '#edf5f4', night: '#252e43', classic: '#f4efe5' }[preferences.theme];
   render();
@@ -185,6 +183,8 @@ function setDuration(seconds) {
   persist();
   render();
   $('inputError').hidden = true;
+  $('timerInput').removeAttribute('aria-invalid');
+  $('inputHelp').textContent = '숫자만 입력하면 분으로 설정됩니다 · 최대 24시간';
 }
 function startTimer() {
   update();
@@ -217,9 +217,52 @@ function resetTimer() {
 function setFocus(enabled) {
   document.body.classList.toggle('focus-mode', enabled);
   $('focusBtn').setAttribute('aria-pressed', String(enabled));
-  $('focusBtn').querySelector('span').textContent = enabled ? '작게 보기' : '크게 보기';
+  const label = enabled ? '작게 보기' : '크게 보기';
+  $('focusBtn').querySelector('span').textContent = label;
+  $('focusBtn').setAttribute('aria-label', label);
+  $('focusBtn').title = label;
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
+// Native modal dialog keeps keyboard focus and all timer options in one place.
+const optionsDialog = $('optionsDialog');
+function fitOptionsDialog() {
+  const height = window.visualViewport?.height || window.innerHeight;
+  optionsDialog.style.setProperty('--dialog-viewport-height', `${Math.floor(height)}px`);
+}
+function openOptions() {
+  if (optionsDialog.open) return;
+  update();
+  fitOptionsDialog();
+  document.body.classList.add('options-open');
+  optionsDialog.showModal();
+}
+function closeOptions() {
+  if (optionsDialog.open) optionsDialog.close();
+}
+$('optionsBtn').addEventListener('click', openOptions);
+$('closeOptionsBtn').addEventListener('click', closeOptions);
+$('doneOptionsBtn').addEventListener('click', closeOptions);
+$('resetFromOptionsBtn').addEventListener('click', () => {
+  resetTimer();
+  $('timerInput').focus();
+});
+optionsDialog.addEventListener('close', () => {
+  document.body.classList.remove('options-open');
+  $('optionsBtn').focus({ preventScroll: true });
+});
+optionsDialog.addEventListener('click', event => {
+  if (event.target !== optionsDialog) return;
+  const box = optionsDialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeOptions();
+});
+window.visualViewport?.addEventListener('resize', () => {
+  if (!optionsDialog.open) return;
+  fitOptionsDialog();
+  if (optionsDialog.contains(document.activeElement)) document.activeElement.scrollIntoView({ block: 'nearest' });
+});
+window.addEventListener('resize', () => { if (optionsDialog.open) fitOptionsDialog(); });
+
 $('startBtn').addEventListener('click', startTimer);
 $('resetBtn').addEventListener('click', resetTimer);
 $('timeForm').addEventListener('submit', event => {
@@ -235,16 +278,15 @@ $('timeForm').addEventListener('submit', event => {
   $('timerInput').removeAttribute('aria-invalid');
   setDuration(seconds);
   $('timerInput').blur();
-  toast(`${durationText(seconds * 1000)} 타이머를 설정했어요`);
+  $('inputHelp').textContent = `${durationText(seconds * 1000)} 타이머로 설정했어요.`;
 });
 document.querySelectorAll('[data-minutes]').forEach(button => button.addEventListener('click', () => { setDuration(Number(button.dataset.minutes) * 60); $('timerInput').value = ''; $('timerInput').removeAttribute('aria-invalid'); }));
 document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => { preferences.theme = button.dataset.themeChoice; savePreferences(); applyPreferences(); }));
-$('soundBtn').addEventListener('click', () => {
-  preferences.sound = !preferences.sound;
+$('soundToggle').addEventListener('change', () => {
+  preferences.sound = $('soundToggle').checked;
   if (preferences.sound) prepareAudio();
   savePreferences();
   applyPreferences();
-  toast(preferences.sound ? '종료 소리를 켰어요' : '종료 소리를 껐어요');
 });
 $('wakeToggle').addEventListener('change', () => { preferences.wake = $('wakeToggle').checked; savePreferences(); syncWakeLock(); });
 $('focusBtn').addEventListener('click', async () => {
@@ -256,7 +298,9 @@ $('focusBtn').addEventListener('click', async () => {
   } catch { /* CSS focus mode also works on iPhone, which may not allow fullscreen. */ }
 });
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFocus(false); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') setFocus(false); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('optionsDialog').open) setFocus(false);
+});
 function reconcile() {
   const wasRunning = state.phase === 'running';
   const saved = restore(read(STATE_KEY));

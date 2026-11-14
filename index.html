@@ -10,7 +10,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=2.0.0" />
+  <link rel="stylesheet" href="style.css?v=2.1.0" />
 </head>
 <body data-theme="bath" data-phase="idle">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -18,6 +18,8 @@
       <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3v4c0 2 5 5 5 5s5-3 5-5V3M7 21v-4c0-2 5-5 5-5s5 3 5 5v4"/></symbol>
       <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4V4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--bg)"/><circle cx="15" cy="17" r="3" fill="var(--bg)"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
       <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
@@ -29,16 +31,16 @@
   </svg>
   <div class="page-shell">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="모래시간 처음 화면"><span class="brand-mark"><svg class="icon"><use href="#i-hourglass"/></svg></span><span>모래시간<small>작은 기다림, 즐거운 시간</small></span></a>
+      <a class="brand" href="./" aria-label="모래시간 처음 화면"><span class="brand-mark"><svg class="icon"><use href="#i-hourglass"/></svg></span><span>모래시간</span></a>
       <div class="header-actions">
-        <button id="soundBtn" class="icon-button" aria-label="종료 소리 끄기" aria-pressed="true" title="종료 소리"><svg class="icon"><use href="#i-sound"/></svg><span class="sound-off-mark" aria-hidden="true"></span></button>
-        <button id="focusBtn" class="focus-button" aria-pressed="false"><svg class="icon"><use href="#i-expand"/></svg><span>크게 보기</span></button>
+        <button id="focusBtn" class="header-button" aria-pressed="false" aria-label="크게 보기" title="크게 보기"><svg class="icon"><use href="#i-expand"/></svg><span>크게 보기</span></button>
+        <button id="optionsBtn" class="header-button" aria-haspopup="dialog" aria-controls="optionsDialog"><svg class="icon"><use href="#i-settings"/></svg><span>옵션</span></button>
       </div>
     </header>
 
     <main class="app">
       <section class="timer-panel" aria-label="타이머">
-        <div class="scene-heading"><span class="eyebrow" id="themeEyebrow">SPLISH, SPLASH!</span><h1 id="themeTitle">첨벙첨벙, 목욕 시간</h1><p id="themeDescription">오리와 함께, 즐겁게 기다려요.</p></div>
+        <div class="scene-heading"><h1 id="themeTitle">첨벙첨벙, 목욕 시간</h1><p id="themeDescription">오리와 함께, 즐겁게 기다려요.</p></div>
         <div class="scene" id="hourglassWrap" role="img" aria-label="남은 시간에 따라 모래가 내려오는 모래시계">
           <svg class="scene-svg" viewBox="0 0 520 410" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
@@ -87,7 +89,6 @@
             </g>
             <g class="decoration bath-decoration duck-friend"><ellipse cx="385" cy="350" rx="42" ry="6" fill="#a4c7bf" opacity=".4"/><use href="#duck" x="334" y="267" width="105" height="95"/></g>
           </svg>
-          <span class="scene-note" id="sceneNote">모래가 내려오면<br/>뽀득뽀득 마무리!</span>
         </div>
         <div class="timer-readout">
           <div class="status-pill"><span class="status-dot"></span><span id="statusText" role="status">우리의 즐거운 10분</span></div>
@@ -102,9 +103,18 @@
         <div class="finished-message" id="finishedMessage" hidden role="status"><strong id="finishedTitle">참 잘했어요. 목욕 끝!</strong><span id="finishedDescription">이제 포근한 수건을 만날 시간이에요.</span></div>
       </section>
 
-      <aside class="settings-panel" aria-label="타이머 설정">
+
+    </main>
+    <footer class="site-footer"><span>SANDTIME</span><span>작은 순간을 함께 세어요.</span><span>v2.1</span></footer>
+  </div>
+  <dialog id="optionsDialog" class="options-dialog" aria-labelledby="optionsTitle">
+    <header class="options-header">
+      <div><h2 id="optionsTitle">타이머 옵션</h2><p>우리에게 맞는 시간을 골라요.</p></div>
+      <button id="closeOptionsBtn" class="icon-button" type="button" aria-label="옵션 닫기" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+      <div class="options-body">
         <section class="settings-section">
-          <div class="section-label"><span class="step-label">01</span><h2>어떤 시간인가요?</h2></div>
+          <div class="section-label"><span class="step-label">01</span><h3>어떤 시간인가요?</h3></div>
           <div class="theme-grid" role="group" aria-label="테마 선택">
             <button class="theme-button" data-theme-choice="bath" aria-pressed="true"><span class="theme-picture bath-picture"><svg><use href="#duck"/></svg></span><span>오리 목욕<small>첨벙첨벙 즐겁게</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
             <button class="theme-button" data-theme-choice="ocean" aria-pressed="false"><span class="theme-picture ocean-picture"><svg><use href="#fish"/></svg></span><span>바닷속<small>물고기와 느긋하게</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
@@ -113,21 +123,22 @@
           </div>
         </section>
         <section class="settings-section duration-section">
-          <div class="section-label"><span class="step-label">02</span><h2>얼마나 함께할까요?</h2><span class="section-value" id="durationLabel">10분</span></div>
+          <div class="section-label"><span class="step-label">02</span><h3>얼마나 함께할까요?</h3><span class="section-value" id="durationLabel">10분</span></div>
           <div class="presets" role="group" aria-label="시간 선택"><button data-minutes="3" aria-pressed="false">3<span>분</span></button><button data-minutes="5" aria-pressed="false">5<span>분</span></button><button data-minutes="10" aria-pressed="true">10<span>분</span></button><button data-minutes="15" aria-pressed="false">15<span>분</span></button></div>
           <form id="timeForm" novalidate><label for="timerInput">직접 입력</label><div class="input-row"><input id="timerInput" type="text" placeholder="예: 7분, 01:30, 90초" autocomplete="off" maxlength="40" aria-describedby="inputHelp inputError"/><button id="applyTimeBtn" type="submit">적용</button></div><p class="field-help" id="inputHelp">숫자만 입력하면 분으로 설정됩니다 · 최대 24시간</p><p id="inputError" class="input-error" role="alert" hidden></p></form>
-          <p id="durationLocked" class="field-help" hidden>시간을 바꾸려면 ‘처음부터’를 눌러 주세요.</p>
+          <div id="durationLocked" class="duration-locked" hidden><p>진행 중에는 시간을 바꿀 수 없어요.</p><button id="resetFromOptionsBtn" type="button" class="text-button">초기화하고 시간 바꾸기</button></div>
         </section>
         <section class="settings-section screen-section">
-          <label class="switch-row" for="wakeToggle"><span class="setting-icon"><svg class="icon"><use href="#i-sun"/></svg></span><span><strong>화면 켜두기</strong><small id="wakeStatus">타이머가 흐르는 동안 화면을 켜둬요</small></span><input id="wakeToggle" type="checkbox" checked role="switch"/></label>
+          <div class="section-label"><span class="step-label">03</span><h3>소리와 화면</h3></div>
+          <label class="switch-row" for="soundToggle"><span class="setting-icon"><svg class="icon"><use href="#i-sound"/></svg></span><span class="switch-copy"><strong>종료 소리</strong><small id="soundStatus">끝나면 부드러운 소리로 알려요</small></span><input id="soundToggle" type="checkbox" checked role="switch"/></label>
+          <label class="switch-row" for="wakeToggle"><span class="setting-icon"><svg class="icon"><use href="#i-sun"/></svg></span><span class="switch-copy"><strong>화면 켜두기</strong><small id="wakeStatus">타이머가 흐르는 동안 화면을 켜둬요</small></span><input id="wakeToggle" type="checkbox" checked role="switch"/></label>
           <details class="timer-info"><summary>화면을 나가도 시간이 흐르나요?</summary><p>네. 다른 앱을 보거나 화면을 잠가도 실제 경과 시간을 반영합니다. 새로고침하거나 다시 열면 남은 시간이 복원됩니다.</p><p>아이폰의 잠금 화면·백그라운드에서는 종료 소리가 울리지 않을 수 있습니다. 알림이 꼭 필요하면 아이폰 기본 타이머도 함께 설정해 주세요.</p><p>화면 켜두기는 브라우저와 절전 설정에 따라 제한될 수 있습니다. 목욕 시간은 보호자가 정해 주세요.</p></details>
         </section>
-        <p class="small-note"><span aria-hidden="true">✦</span> 기다리는 시간도, 함께라서 즐거워요.</p>
-      </aside>
-    </main>
-    <footer class="site-footer"><span>SANDTIME</span><span>작은 순간을 함께 세어요.</span><span>v2.0</span></footer>
-  </div>
+        <p class="small-note">선택한 옵션은 바로 적용됩니다.</p>
+      </div>
+    <footer class="options-footer"><button id="doneOptionsBtn" type="button" class="primary-button">설정 완료</button></footer>
+  </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
-  <script type="module" src="script.js?v=2.0.0"></script>
+  <script type="module" src="script.js?v=2.1.0"></script>
 </body>
 </html>

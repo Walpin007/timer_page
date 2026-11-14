@@ -2,10 +2,10 @@ import { STATE_KEY, PREFS_KEY, parseTime, formatTime, idleState, remaining, adva
 
 const $ = id => document.getElementById(id);
 const themes = {
-  bath: { title: '첨벙첨벙, 목욕 시간', description: '오리와 함께, 즐겁게 기다려요.', running: '오리와 첨벙첨벙', ending: '이제 슬슬 마무리해 볼까요?', done: '참 잘했어요. 목욕 끝!', after: '이제 포근한 수건을 만날 시간이에요.' },
-  ocean: { title: '두둥실, 바닷속 여행', description: '물고기와 함께, 천천히 흘러가요.', running: '물고기와 두둥실', ending: '우리 여행이 곧 끝나요', done: '즐거운 바닷속 여행 끝!', after: '물고기 친구에게 안녕 인사해요.' },
-  night: { title: '반짝반짝, 별빛 시간', description: '하루의 속도를 조금 늦춰 볼까요?', running: '별빛 아래 쉬는 중', ending: '곧 별빛 시간이 끝나요', done: '편안한 시간이었나요?', after: '천천히 숨을 쉬고, 다음 순간을 맞아요.' },
-  classic: { title: '차곡차곡, 나만의 시간', description: '모래 한 알, 작은 순간에 집중해요.', running: '지금 이 순간에 집중', ending: '마지막 모래가 내려와요', done: '오늘의 집중, 잘 마쳤어요!', after: '잠시 기지개를 켜고 쉬어 가세요.' }
+  bath: { running: '오리와 첨벙첨벙', ending: '이제 슬슬 마무리해 볼까요?', done: '참 잘했어요. 목욕 끝!' },
+  ocean: { running: '물고기와 두둥실', ending: '우리 여행이 곧 끝나요', done: '즐거운 바닷속 여행 끝!' },
+  night: { running: '별빛 아래 쉬는 중', ending: '곧 별빛 시간이 끝나요', done: '편안한 시간이었나요?' },
+  classic: { running: '지금 이 순간에 집중', ending: '마지막 모래가 내려와요', done: '오늘의 집중, 잘 마쳤어요!' }
 };
 let storageWarning = false;
 function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
@@ -49,10 +49,7 @@ function savePreferences() { write(PREFS_KEY, preferences); }
 function applyPreferences() {
   const theme = themes[preferences.theme];
   document.body.dataset.theme = preferences.theme;
-  $('themeTitle').textContent = theme.title;
-  $('themeDescription').textContent = theme.description;
   $('finishedTitle').textContent = theme.done;
-  $('finishedDescription').textContent = theme.after;
   document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preferences.theme)));
   $('soundToggle').checked = preferences.sound;
   $('soundStatus').textContent = preferences.sound ? '끝나면 부드러운 소리로 알려요' : '종료 소리가 꺼져 있어요';
@@ -88,7 +85,7 @@ function render() {
     lastPhase = state.phase;
     document.body.dataset.phase = state.phase;
     $('finishedMessage').hidden = state.phase !== 'finished';
-    $('startLabel').textContent = { idle: '시작하기', running: '잠깐 쉬기', paused: '이어서 시작', finished: '한 번 더 시작' }[state.phase];
+    $('startLabel').textContent = { idle: '시작', running: '일시정지', paused: '계속', finished: '다시 시작' }[state.phase];
     $('startIcon').setAttribute('href', state.phase === 'running' ? '#i-pause' : '#i-play');
   }
   const locked = ['running', 'paused'].includes(state.phase);
@@ -102,11 +99,9 @@ function render() {
   $('durationLabel').textContent = durationText(state.durationMs);
   const status = state.phase === 'running' ? (ms <= Math.min(60000, state.durationMs * .2) ? theme.ending : theme.running) : { idle: `우리의 즐거운 ${durationText(state.durationMs)}`, paused: '잠깐 쉬고 있어요', finished: '약속한 시간이 다 됐어요' }[state.phase];
   if (status !== lastStatus) { $('statusText').textContent = status; lastStatus = status; }
-  $('timeHint').textContent = state.phase === 'running' ? `${new Date(state.endsAt).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit', hour12: true })}에 끝나요 · ${durationText(state.durationMs)} 타이머` : { idle: '준비되면 시작해 주세요', paused: '준비되면 이어서 시작해 주세요', finished: '수고했어요. 우리 다음에 또 만나요!' }[state.phase];
   const progress = Math.round(ratio * 1000) / 10;
   if (progress !== lastProgress) {
     lastProgress = progress;
-    $('progressFill').style.width = `${progress}%`;
     $('progressTrack').setAttribute('aria-valuenow', String(Math.round(progress)));
     renderSand(ratio);
   }
@@ -217,7 +212,7 @@ function resetTimer() {
 function setFocus(enabled) {
   document.body.classList.toggle('focus-mode', enabled);
   $('focusBtn').setAttribute('aria-pressed', String(enabled));
-  const label = enabled ? '작게 보기' : '크게 보기';
+  const label = enabled ? '화면 축소' : '화면 확대';
   $('focusBtn').querySelector('span').textContent = label;
   $('focusBtn').setAttribute('aria-label', label);
   $('focusBtn').title = label;

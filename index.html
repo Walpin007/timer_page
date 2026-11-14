@@ -3,55 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>모래시계 타이머</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#f6f5ed" />
+  <meta name="description" content="목욕도 놀이도, 작은 기다림이 즐거워지는 모래시계 타이머. 화면을 나갔다 돌아와도 남은 시간을 이어서 보여줍니다." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>모래시간 · 작은 기다림, 즐거운 시간</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css?v=2.0.0" />
 </head>
-<body>
-  <main class="app">
-    <div class="top-area">
-      <h1>모래시계 타이머</h1>
-      <input id="timerInput" type="text" placeholder="예: 10분, 01:30, 90초" />
-    </div>
-
-    <section class="hourglass-wrap" id="hourglassWrap">
-      <div class="wood top"></div>
-
-      <div class="hourglass" id="hourglass">
-        <div class="glass-shine"></div>
-
-        <div class="top-chamber">
-          <div class="top-sand" id="topSand"></div>
-        </div>
-
-        <div class="neck">
-          <div class="falling-sand" id="fallingSand"></div>
-        </div>
-
-        <div class="bottom-chamber">
-          <div class="sand-pile" id="bottomSand"></div>
-        </div>
-
-        <div class="grain g1"></div>
-        <div class="grain g2"></div>
-        <div class="grain g3"></div>
-        <div class="grain g4"></div>
-        <div class="grain g5"></div>
-        <div class="grain g6"></div>
+<body data-theme="bath" data-phase="idle">
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3v4c0 2 5 5 5 5s5-3 5-5V3M7 21v-4c0-2 5-5 5-5s5 3 5 5v4"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4V4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+      <symbol id="duck" viewBox="0 0 100 90"><path d="M18 49Q10 42 8 48Q3 76 42 79Q78 82 84 56L65 47Z" fill="#f5c54f"/><path d="M62 54C35 58 38 15 62 15S90 57 62 54" fill="#ffda65"/><path d="m78 32 18 6q-2 9-18 7" fill="#eb8c41"/><circle cx="69" cy="30" r="3.3" fill="#3e4034"/><circle cx="60" cy="42" r="4.5" fill="#ed9f60" opacity=".65"/><path d="M31 58q12 12 25 0" fill="none" stroke="#dda530" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="fish" viewBox="0 0 100 90"><path d="m21 43-17-14v35l17-13" fill="#e69d77"/><ellipse cx="52" cy="47" rx="34" ry="24" fill="#f4b28a"/><path d="M36 25q-10 21 0 44M52 24q-9 23 0 46" stroke="#fff4df" stroke-width="7" fill="none"/><circle cx="72" cy="42" r="3" fill="#394a4e"/><path d="M76 55q-5 5-9 0" stroke="#995f44" fill="none" stroke-linecap="round" stroke-width="2"/></symbol>
+      <symbol id="moon" viewBox="0 0 100 90"><path d="M67 9a36 36 0 1 0 23 54A38 38 0 0 1 67 9" fill="#e9cc85"/><path d="m75 14 3 7 8 1-6 5 1 8-6-4-7 4 1-8-6-5 8-1Z" fill="#fff0c2"/></symbol>
+    </defs>
+  </svg>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="모래시간 처음 화면"><span class="brand-mark"><svg class="icon"><use href="#i-hourglass"/></svg></span><span>모래시간<small>작은 기다림, 즐거운 시간</small></span></a>
+      <div class="header-actions">
+        <button id="soundBtn" class="icon-button" aria-label="종료 소리 끄기" aria-pressed="true" title="종료 소리"><svg class="icon"><use href="#i-sound"/></svg><span class="sound-off-mark" aria-hidden="true"></span></button>
+        <button id="focusBtn" class="focus-button" aria-pressed="false"><svg class="icon"><use href="#i-expand"/></svg><span>크게 보기</span></button>
       </div>
+    </header>
 
-      <div class="wood bottom"></div>
-    </section>
+    <main class="app">
+      <section class="timer-panel" aria-label="타이머">
+        <div class="scene-heading"><span class="eyebrow" id="themeEyebrow">SPLISH, SPLASH!</span><h1 id="themeTitle">첨벙첨벙, 목욕 시간</h1><p id="themeDescription">오리와 함께, 즐겁게 기다려요.</p></div>
+        <div class="scene" id="hourglassWrap" role="img" aria-label="남은 시간에 따라 모래가 내려오는 모래시계">
+          <svg class="scene-svg" viewBox="0 0 520 410" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="glassFill" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".65"/></linearGradient>
+              <linearGradient id="sandFill" x1="0" y1="0" x2="0" y2="1"><stop class="sand-light"/><stop offset="1" class="sand-dark"/></linearGradient>
+              <linearGradient id="frameFill" x1="0" x2="0" y1="0" y2="1"><stop class="frame-light"/><stop offset="1" class="frame-dark"/></linearGradient>
+              <clipPath id="glassClip"><path d="M185 79H335C338 135 322 158 277 194Q262 207 277 220C323 255 338 279 335 332H185C182 279 197 255 243 220Q258 207 243 194C198 158 182 135 185 79Z"/></clipPath>
+              <pattern id="sandGrain" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="2" r=".85" fill="#fff" opacity=".45"/><circle cx="9" cy="8" r=".65" fill="#84542e" opacity=".18"/></pattern>
+              <pattern id="tilePattern" width="72" height="62" patternUnits="userSpaceOnUse"><path d="M0 62V0H72" fill="none" stroke="currentColor" stroke-width="1.2"/></pattern>
+            </defs>
+            <ellipse class="scene-halo" cx="260" cy="210" rx="192" ry="176"/>
+            <g class="decoration bath-decoration">
+              <rect x="62" y="70" width="396" height="245" rx="80" fill="url(#tilePattern)" opacity=".36"/>
+              <g class="floating-bubbles" fill="#fff" fill-opacity=".55" stroke="#9fcbc6" stroke-width="1.7"><circle cx="113" cy="131" r="17"/><circle cx="140" cy="98" r="7"/><circle cx="404" cy="150" r="13"/><circle cx="387" cy="100" r="6"/><circle cx="95" cy="236" r="8"/><path d="M105 123q3-5 8-5M399 144q3-4 7-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+              <path d="M89 327q20-6 35 0M389 322q26-8 45 0" fill="none" stroke="#a7ceca" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(83 279) rotate(-8)"><rect width="63" height="39" rx="13" fill="#e9bfb1"/><rect x="6" y="4" width="51" height="26" rx="10" fill="#f4d6c6"/><path d="M22 16h20" stroke="#dfad9e" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="-5" r="9" fill="#fff"/><circle cx="37" cy="-3" r="6" fill="#fff"/></g>
+            </g>
+            <g class="decoration ocean-decoration">
+              <path d="M66 295q70-25 135 0t130 0 125 0v45H66Z" fill="#a2d5d5" opacity=".6"/>
+              <g fill="none" stroke="#7cb5bd" stroke-width="2"><circle cx="116" cy="112" r="12"/><circle cx="398" cy="169" r="9"/><circle cx="410" cy="133" r="4"/></g>
+              <use href="#fish" x="67" y="173" width="82" height="74" class="floating-fish"/>
+              <path d="M116 340q-23-30-10-57m9 42q26-28 21-52m-24 38q-26-8-26-27" fill="none" stroke="#6ea49a" stroke-width="8" stroke-linecap="round"/>
+              <use href="#fish" x="362" y="245" width="93" height="84"/>
+            </g>
+            <g class="decoration night-decoration">
+              <use href="#moon" x="75" y="84" width="87" height="79"/>
+              <g fill="#f5db9b"><path d="m397 102 3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM122 231l3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM383 274l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><circle cx="357" cy="67" r="2.5"/><circle cx="433" cy="207" r="2.5"/><circle cx="85" cy="186" r="2"/></g>
+              <path d="M340 335q1-20 24-18 4-31 32-28 26 1 27 25 28-2 29 21" fill="#67718c"/>
+            </g>
+            <g class="decoration classic-decoration"><path d="M122 319q0-57-33-85m33 49q32-15 30-46m-30 60q-32-2-37-25" stroke="#91a07b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M106 313h34l-6 34h-22Z" fill="#d2ad89"/><ellipse cx="402" cy="332" rx="29" ry="13" fill="#d8c6ad"/><ellipse cx="390" cy="316" rx="21" ry="11" fill="#e8d7ba"/></g>
+            <ellipse class="ground-shadow" cx="260" cy="361" rx="122" ry="13"/>
+            <g id="hourglass">
+              <path d="M171 76v260M349 76v260" class="side-rails" fill="none" stroke-width="10" stroke-linecap="round"/>
+              <path d="M185 79H335C338 135 322 158 277 194Q262 207 277 220C323 255 338 279 335 332H185C182 279 197 255 243 220Q258 207 243 194C198 158 182 135 185 79Z" fill="url(#glassFill)" class="glass-outline" stroke-width="3"/>
+              <g clip-path="url(#glassClip)">
+                <g id="topSand"><path id="topSandShape" fill="url(#sandFill)"/><path id="topSandTexture" fill="url(#sandGrain)"/></g>
+                <g id="bottomSand"><path id="bottomSandShape" fill="url(#sandFill)"/><path id="bottomSandTexture" fill="url(#sandGrain)"/></g>
+                <path id="fallingSand" d="M260 201V329" fill="none" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round"/>
+                <path d="M198 96q-1 44 26 66M198 317q-2-30 18-57" stroke="white" stroke-opacity=".8" stroke-width="6" fill="none" stroke-linecap="round"/>
+              </g>
+              <rect x="158" y="61" width="204" height="24" rx="11" fill="url(#frameFill)"/>
+              <path d="M171 67h178" class="frame-highlight" stroke-width="3" stroke-linecap="round"/>
+              <rect x="158" y="330" width="204" height="24" rx="11" fill="url(#frameFill)"/>
+              <path d="M171 336h178" class="frame-highlight" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="174" cy="343" r="2.3" class="frame-screw"/><circle cx="346" cy="343" r="2.3" class="frame-screw"/>
+            </g>
+            <g class="decoration bath-decoration duck-friend"><ellipse cx="385" cy="350" rx="42" ry="6" fill="#a4c7bf" opacity=".4"/><use href="#duck" x="334" y="267" width="105" height="95"/></g>
+          </svg>
+          <span class="scene-note" id="sceneNote">모래가 내려오면<br/>뽀득뽀득 마무리!</span>
+        </div>
+        <div class="timer-readout">
+          <div class="status-pill"><span class="status-dot"></span><span id="statusText" role="status">우리의 즐거운 10분</span></div>
+          <div id="timeText" role="timer" aria-label="남은 시간" aria-live="off">10:00</div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="남은 시간 비율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="progressFill"></span></div>
+          <p id="timeHint">준비되면 시작해 주세요</p>
+        </div>
+        <div class="timer-actions">
+          <button id="startBtn" class="primary-button"><svg class="icon"><use id="startIcon" href="#i-play"/></svg><span id="startLabel">시작하기</span></button>
+          <button id="resetBtn" class="reset-button" aria-label="처음 설정한 시간으로 초기화" title="처음부터"><svg class="icon"><use href="#i-reset"/></svg><span>처음부터</span></button>
+        </div>
+        <div class="finished-message" id="finishedMessage" hidden role="status"><strong id="finishedTitle">참 잘했어요. 목욕 끝!</strong><span id="finishedDescription">이제 포근한 수건을 만날 시간이에요.</span></div>
+      </section>
 
-    <div class="bottom-area">
-      <div id="timeText">00:00</div>
-
-      <div class="buttons">
-        <button id="startBtn">시작</button>
-        <button id="resetBtn">초기화</button>
-      </div>
-    </div>
-  </main>
-
-  <script src="script.js"></script>
+      <aside class="settings-panel" aria-label="타이머 설정">
+        <section class="settings-section">
+          <div class="section-label"><span class="step-label">01</span><h2>어떤 시간인가요?</h2></div>
+          <div class="theme-grid" role="group" aria-label="테마 선택">
+            <button class="theme-button" data-theme-choice="bath" aria-pressed="true"><span class="theme-picture bath-picture"><svg><use href="#duck"/></svg></span><span>오리 목욕<small>첨벙첨벙 즐겁게</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+            <button class="theme-button" data-theme-choice="ocean" aria-pressed="false"><span class="theme-picture ocean-picture"><svg><use href="#fish"/></svg></span><span>바닷속<small>물고기와 느긋하게</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+            <button class="theme-button" data-theme-choice="night" aria-pressed="false"><span class="theme-picture night-picture"><svg><use href="#moon"/></svg></span><span>별빛<small>차분하게 쉬어요</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+            <button class="theme-button" data-theme-choice="classic" aria-pressed="false"><span class="theme-picture classic-picture"><svg class="mini-hourglass"><use href="#i-hourglass"/></svg></span><span>클래식<small>온전히 집중해요</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+          </div>
+        </section>
+        <section class="settings-section duration-section">
+          <div class="section-label"><span class="step-label">02</span><h2>얼마나 함께할까요?</h2><span class="section-value" id="durationLabel">10분</span></div>
+          <div class="presets" role="group" aria-label="시간 선택"><button data-minutes="3" aria-pressed="false">3<span>분</span></button><button data-minutes="5" aria-pressed="false">5<span>분</span></button><button data-minutes="10" aria-pressed="true">10<span>분</span></button><button data-minutes="15" aria-pressed="false">15<span>분</span></button></div>
+          <form id="timeForm" novalidate><label for="timerInput">직접 입력</label><div class="input-row"><input id="timerInput" type="text" placeholder="예: 7분, 01:30, 90초" autocomplete="off" maxlength="40" aria-describedby="inputHelp inputError"/><button id="applyTimeBtn" type="submit">적용</button></div><p class="field-help" id="inputHelp">숫자만 입력하면 분으로 설정됩니다 · 최대 24시간</p><p id="inputError" class="input-error" role="alert" hidden></p></form>
+          <p id="durationLocked" class="field-help" hidden>시간을 바꾸려면 ‘처음부터’를 눌러 주세요.</p>
+        </section>
+        <section class="settings-section screen-section">
+          <label class="switch-row" for="wakeToggle"><span class="setting-icon"><svg class="icon"><use href="#i-sun"/></svg></span><span><strong>화면 켜두기</strong><small id="wakeStatus">타이머가 흐르는 동안 화면을 켜둬요</small></span><input id="wakeToggle" type="checkbox" checked role="switch"/></label>
+          <details class="timer-info"><summary>화면을 나가도 시간이 흐르나요?</summary><p>네. 다른 앱을 보거나 화면을 잠가도 실제 경과 시간을 반영합니다. 새로고침하거나 다시 열면 남은 시간이 복원됩니다.</p><p>아이폰의 잠금 화면·백그라운드에서는 종료 소리가 울리지 않을 수 있습니다. 알림이 꼭 필요하면 아이폰 기본 타이머도 함께 설정해 주세요.</p><p>화면 켜두기는 브라우저와 절전 설정에 따라 제한될 수 있습니다. 목욕 시간은 보호자가 정해 주세요.</p></details>
+        </section>
+        <p class="small-note"><span aria-hidden="true">✦</span> 기다리는 시간도, 함께라서 즐거워요.</p>
+      </aside>
+    </main>
+    <footer class="site-footer"><span>SANDTIME</span><span>작은 순간을 함께 세어요.</span><span>v2.0</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="script.js?v=2.0.0"></script>
 </body>
 </html>

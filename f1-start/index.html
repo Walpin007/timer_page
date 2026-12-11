@@ -11,12 +11,17 @@ header{flex-wrap:wrap}
 .music-bar button{background:#2c3437;color:#ffcb4e;width:44px;flex:none}.music-bar input{min-width:40px;flex:1;accent-color:#ffcb4e;height:36px}.music-bar output{color:#dde2e3;font:14px ui-monospace,monospace;white-space:nowrap}
 .music-bar span{white-space:nowrap;font-size:.875rem;color:#e0d9c6}
 @media(orientation:landscape) and (min-width:560px){header{flex-wrap:nowrap}.music-bar{order:0;flex:1 1 auto;max-width:540px}}
-</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata" loop></audio></div><button id="sound" aria-pressed="true">신호음 켜짐</button></header><section><h1 id="state" aria-live="polite">출발 준비</h1><div class="rack" aria-hidden="true"></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span><button id="start">경주 시작</button></footer></main>
+</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><button id="sound" aria-pressed="true">신호음 켜짐</button></header><section><h1 id="state" aria-live="polite">출발 준비</h1><div class="rack" aria-hidden="true"></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span><button id="start">경주 시작</button></footer></main>
 <script>
 const get=id=>document.getElementById(id);
 const theme = get('theme');
 let firstRace = true;
 let musicTouched = false;
+const tracks = [
+  { title: '레이싱 테마 1', src: './racing-theme.mp3' },
+  { title: '레이싱 테마 2', src: './racing-theme-2.mp3' }
+];
+let trackIndex = 0;
 const playButton = get('play-theme');
 const seek = get('seek');
 function formatTime(seconds) {
@@ -36,6 +41,16 @@ function updateButton() {
 }
 theme.addEventListener('play', updateButton);
 theme.addEventListener('pause', updateButton);
+theme.addEventListener('ended', () => {
+  trackIndex = (trackIndex + 1) % tracks.length;
+  const next = tracks[trackIndex];
+  get('track-title').textContent = next.title;
+  seek.disabled = true;
+  seek.value = 0;
+  get('clock').textContent = '0:00';
+  theme.src = next.src;
+  playMusic();
+});
 function syncTrack() {
   if (!Number.isFinite(theme.duration)) return;
   seek.disabled = false;

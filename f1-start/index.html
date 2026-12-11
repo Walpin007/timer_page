@@ -1,0 +1,71 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131719"><title>작은 그랑프리 | 스타트 라이트</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound,#music{background:#272d31;color:white;padding:0 14px}section{text-align:center;align-self:center}h1{font-size:clamp(2rem,9vmin,5.5rem);letter-spacing:-.07em;margin:0 0 3vmin}.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6%;padding:2.3%;background:linear-gradient(#32383b,#1e2326);border:1px solid #586064;border-bottom:5px solid #080a0b;border-radius:18px;box-shadow:0 14px 30px #0005}.pod{background:#090c0e;padding:9%;border-radius:14%;box-shadow:inset 0 2px 6px black}.lamp{display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(#303437 1px,transparent 2px) 0/5px 5px,#1e2225;border:2px solid #353a3b}.lit .lamp{background:radial-gradient(#ffb8a7 1px,transparent 2px) 0/5px 5px,#ff312a;box-shadow:0 0 22px #ff302980;border-color:#ff7869}p{color:#c6cccf;margin:2.5vmin 0}footer{border-top:1px solid #444b4d;padding-top:14px}#start{background:#ffcb4e;color:#171714;padding:0 2.3em;font-size:1.2rem;min-height:52px}#start:disabled{background:#3b4144;color:#c9cece;cursor:default}#round{font:700 1rem ui-monospace,monospace;color:#e1ddcd}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){.rack{max-width:min(92vw,245svh);margin:auto;padding:1%}.pod{padding:4%}.lamp{width:min(100%,22svh);margin:auto}h1{margin:0 0 1vh}main{padding:9px 4vw}header,footer{padding-block:4px}}
+.options{display:flex;gap:6px}#music[aria-expanded=true]{color:#ffcb4e}header{flex-wrap:wrap}aside{align-self:center;text-align:center}aside iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;background:#090c0e}aside a{display:inline-block;color:#ffda75;padding:.5em}main.music-open{grid-template-rows:auto auto auto auto}
+@media(min-width:600px){main.music-open{grid-template-columns:minmax(0,1fr) minmax(220px,32%);grid-template-rows:auto 1fr auto;column-gap:20px}.music-open header,.music-open footer{grid-column:1/-1}}
+</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="options"><button id="music" aria-expanded="false" aria-controls="player-panel">배경음악</button><button id="sound" aria-pressed="true">신호음 켜짐</button></div></header><section><h1 id="state" aria-live="polite">출발 준비</h1><div class="rack" aria-hidden="true"></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><aside id="player-panel" hidden><div id="player-slot"></div><a target="_blank" rel="noopener" href="https://music.youtube.com/watch?v=_QmiNC9d788">YouTube Music에서 열기</a></aside><footer><span id="round">RACE 01</span><button id="start">경주 시작</button></footer></main>
+<script>
+const get=id=>document.getElementById(id);
+const panel = get('player-panel');
+get('music').onclick = () => {
+  const opening = panel.hidden;
+  panel.hidden = !opening;
+  get('music').setAttribute('aria-expanded', String(opening));
+  document.querySelector('main').classList.toggle('music-open', opening);
+  const slot = get('player-slot');
+  if (!opening) {
+    slot.replaceChildren();
+    return;
+  }
+  const player = document.createElement('iframe');
+  player.title = '경주 배경음악 YouTube 플레이어';
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.allow = 'encrypted-media; fullscreen';
+  player.src = 'https://www.youtube.com/embed/_QmiNC9d788?playsinline=1&loop=1&playlist=_QmiNC9d788';
+  slot.append(player);
+};
+const lamps=Array.from({length:5},()=>{const pod=document.createElement('div');pod.className='pod';pod.innerHTML='<i class="lamp"></i>';document.querySelector('.rack').append(pod);return pod});
+let enabled=true, audio, timer, running=false, race=0;
+let output;
+function tone(hz, duration) {
+  if (!enabled || !output || audio.state !== 'running') return;
+  const now = audio.currentTime;
+  // Two softer reflections give each signal a short trackside echo.
+  for (const [delay, level] of [[0, .21], [.145, .062], [.29, .023]]) {
+    const start = now + delay;
+    const end = start + duration;
+    const oscillator = audio.createOscillator();
+    const envelope = audio.createGain();
+    oscillator.type = delay === 0 ? 'triangle' : 'sine';
+    oscillator.frequency.value = hz;
+    envelope.gain.setValueAtTime(.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(level, start + .008);
+    envelope.gain.setValueAtTime(level * .82, end - .035);
+    envelope.gain.exponentialRampToValueAtTime(.0001, end);
+    oscillator.connect(envelope);
+    envelope.connect(output);
+    oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+    oscillator.start(start);
+    oscillator.stop(end);
+  }
+}
+function unlock() {
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    if (!audio) {
+      audio = new Context();
+      output = audio.createGain();
+      output.connect(audio.destination);
+    }
+    output.gain.value = 1;
+    audio.resume().catch(() => {});
+  } catch {}
+}
+get('sound').onclick=()=>{enabled=!enabled;if(enabled)unlock();else if(output)output.gain.value=0;get('sound').setAttribute('aria-pressed',String(enabled));get('sound').textContent=enabled?'신호음 켜짐':'신호음 꺼짐'};
+function clearLights(){lamps.forEach(pod=>pod.classList.remove('lit'))}
+function step(i){if(i===5){clearLights();get('state').textContent='출발!';get('state').className='go';get('hint').textContent='자동차를 달려 주세요!';tone(1100,.55);running=false;get('start').disabled=false;get('start').textContent='다시 경주';return}
+lamps[i].classList.add('lit');tone(550,.13);timer=setTimeout(()=>step(i+1),i===4?800+Math.random()*1700:1000)}
+get('start').onclick=()=>{if(running)return;running=true;if(enabled)unlock();race++;get('round').textContent='RACE '+String(race).padStart(2,'0');get('start').disabled=true;get('start').textContent='신호 진행 중';get('state').className='';get('state').textContent='준비…';get('hint').textContent='빨간불이 모두 꺼지면 출발하세요.';timer=setTimeout(()=>step(0),600)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){clearTimeout(timer);clearLights();running=false;race--;get('state').textContent='출발 준비';get('hint').textContent='버튼을 눌러 신호를 다시 시작하세요.';get('start').disabled=false;get('start').textContent='경주 시작'}});
+</script></html>

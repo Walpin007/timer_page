@@ -5,13 +5,71 @@
 <link rel="icon" type="image/png" sizes="180x180" href="./race-icon.png">
 <title>작은 그랑프리 | 스타트 라이트</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound{background:#272d31;color:white;padding:0 14px}section{text-align:center;align-self:center}h1{font-size:clamp(2rem,9vmin,5.5rem);letter-spacing:-.07em;margin:0 0 3vmin}.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6%;padding:2.3%;background:linear-gradient(#32383b,#1e2326);border:1px solid #586064;border-bottom:5px solid #080a0b;border-radius:18px;box-shadow:0 14px 30px #0005}.pod{background:#090c0e;padding:9%;border-radius:14%;box-shadow:inset 0 2px 6px black}.lamp{display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(#303437 1px,transparent 2px) 0/5px 5px,#1e2225;border:2px solid #353a3b}.lit .lamp{background:radial-gradient(#ffb8a7 1px,transparent 2px) 0/5px 5px,#ff312a;box-shadow:0 0 22px #ff302980;border-color:#ff7869}p{color:#c6cccf;margin:2.5vmin 0}footer{border-top:1px solid #444b4d;padding-top:14px}#start{background:#ffcb4e;color:#171714;padding:0 2.3em;font-size:1.2rem;min-height:52px}#start:disabled{background:#3b4144;color:#c9cece;cursor:default}#round{font:700 1rem ui-monospace,monospace;color:#e1ddcd}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){.rack{max-width:min(92vw,245svh);margin:auto;padding:1%}.pod{padding:4%}.lamp{width:min(100%,22svh);margin:auto}h1{margin:0 0 1vh}main{padding:9px 4vw}header,footer{padding-block:4px}}
+*{box-sizing:border-box}body{margin:0;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
+.sky {
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:12px;
+  background:radial-gradient(ellipse at 10% 90%,#eef4f6aa,transparent 45%),
+    radial-gradient(ellipse at 95% 28%,#cedde499,transparent 46%),
+    linear-gradient(#466d91,#86aecb 67%,#b7ccda);
+  container-type:size;
+  min-height:160px;
+}
+.gantry {
+  width:min(86cqw,166cqh);
+  container-type:inline-size;
+  position:relative;
+  filter:drop-shadow(0 4px 4px #09213455);
+}
+.gantry::before,.rack::before {
+  content:""; position:absolute; left:-100%; width:300%; top:17%; height:6%;
+  background:linear-gradient(#142130,#aab9c8 12%,#455263 28%,#111826 48%,#10121b 87%,#596373);
+}
+.board {
+  position:relative;
+  height:17cqw;
+  display:flex; align-items:center; justify-content:center; gap:6cqw;
+  background:repeating-linear-gradient(90deg,#ffffff04 0 1px,transparent 1px 3px),#070912;
+  box-shadow:inset 0 1px #546070,inset 0 -3px #010209;
+  z-index:1;
+}
+.board svg { width:34%; fill:#ff2446; filter:drop-shadow(0 0 5px #ff003644); }
+h1 {margin:0;font-size:6.5cqw;letter-spacing:-.05em}
+.rack {display:flex; justify-content:space-between; position:relative; padding:0 1%; }
+.rack::before {left:3%;width:94%;height:7%;top:36%}
+.pod {
+  position:relative; width:14%; padding:5% 1.4% 3.7%;
+  background:linear-gradient(90deg,#141723,#42434b 5%,#171825 18%,#090a10 55%,#242632 94%,#080b13);
+  box-shadow:inset 0 3cqw 1cqw #010208, inset 0 -2.9cqw #05060a;
+}
+.lamp {
+  display:block; aspect-ratio:1; border-radius:50%; position:relative;
+  background:radial-gradient(#463139 24%,transparent 29%) 0 0 / .8cqw .8cqw,
+    radial-gradient(#261b23 40%,#0f0c12 74%);
+  box-shadow:0 -.55cqw 0 .63cqw #020307,0 0 0 .55cqw #62616a,inset 0 0 0 .4cqw #120e16;
+}
+.lamp + .lamp { margin-top:2cqw }
+.lamp::after {content:"";position:absolute;inset:6%;border-radius:50%;background:linear-gradient(155deg,#ffffff38,transparent 33%)}
+.lit .lamp {
+  background:radial-gradient(#ffb09f 22%,transparent 34%) 0 0 / .8cqw .8cqw,radial-gradient(#ff495a 28%,#ff0929 60%,#9f0010 72%);
+  box-shadow:0 -.55cqw 0 .63cqw #070509,0 0 0 .45cqw #51000e,0 0 2.5cqw #ff0029,0 0 5cqw #ff0c3555;
+}
+p{color:#c6cccf;margin:1.4vmin 0 0}
+footer{border-top:1px solid #444b4d;padding-top:14px}#start{background:#ffcb4e;color:#171714;padding:0 2.3em;font-size:1.2rem;min-height:52px}#start:disabled{background:#3b4144;color:#c9cece;cursor:default}#round{font:700 1rem ui-monospace,monospace;color:#e1ddcd}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){
+  main{padding:4px 3vw;gap:4px}
+  header,footer{padding-block:2px;border:0}
+  #start{min-height:44px}
+  #hint{display:none}
+}
 header{flex-wrap:wrap}
 .music-bar{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 100%;order:3}
 .music-bar button{background:#2c3437;color:#ffcb4e;width:44px;flex:none}.music-bar input{min-width:40px;flex:1;accent-color:#ffcb4e;height:36px}.music-bar output{color:#dde2e3;font:14px ui-monospace,monospace;white-space:nowrap}
 .music-bar span{white-space:nowrap;font-size:.875rem;color:#e0d9c6}
 @media(orientation:landscape) and (min-width:560px){header{flex-wrap:nowrap}.music-bar{order:0;flex:1 1 auto;max-width:540px}}
-</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><button id="sound" aria-pressed="true">신호음 켜짐</button></header><section><h1 id="state" aria-live="polite">출발 준비</h1><div class="rack" aria-hidden="true"></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span><button id="start">경주 시작</button></footer></main>
+</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><button id="sound" aria-pressed="true">신호음 켜짐</button></header><section><div class="sky"><div class="gantry"><div class="board"><svg aria-hidden="true" viewBox="0 0 314 82"><path d="M0 82 65 17Q82 0 108 0H258L227 31H109Q96 31 87 40L45 82ZM52 82 90 44Q99 35 111 35H223L195 63H119Q110 63 104 69L91 82ZM186 82 268 0H314L232 82Z"/></svg><h1 id="state" aria-live="polite">출발 준비</h1></div><div class="rack" aria-hidden="true"></div></div></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span><button id="start">경주 시작</button></footer></main>
 <script>
 const get=id=>document.getElementById(id);
 const theme = get('theme');
@@ -64,7 +122,14 @@ seek.oninput = () => { theme.currentTime = Number(seek.value); };
 theme.addEventListener('loadedmetadata', syncTrack);
 theme.addEventListener('timeupdate', syncTrack);
 syncTrack();
-const lamps=Array.from({length:5},()=>{const pod=document.createElement('div');pod.className='pod';pod.innerHTML='<i class="lamp"></i>';document.querySelector('.rack').append(pod);return pod});
+const rack = document.querySelector('.rack');
+const lamps = Array.from({length: 5}, () => {
+  const pod = document.createElement('div');
+  pod.className = 'pod';
+  pod.innerHTML = '<i class="lamp"></i><i class="lamp"></i>';
+  rack.append(pod);
+  return pod;
+});
 let enabled=true, audio, timer, running=false, race=0;
 let output;
 function tone(hz, duration) {

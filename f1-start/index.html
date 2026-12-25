@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="180x180" href="./race-icon.png">
 <title>작은 그랑프리 | 스타트 라이트</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
+*{box-sizing:border-box}body{margin:0;cursor:pointer;touch-action:manipulation;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
 .sky {
   position:relative;
   display:grid;
@@ -30,7 +30,8 @@
 }
 .board {
   position:relative;
-  height:17cqw;
+  height:22cqw;
+  flex-direction:column; gap:1cqw;
   display:flex; align-items:center; justify-content:center;
   background:repeating-linear-gradient(90deg,#ffffff04 0 1px,transparent 1px 3px),#070912;
   box-shadow:inset 0 1px #546070,inset 0 -3px #010209;
@@ -64,10 +65,21 @@
   box-shadow:0 -.55cqw 0 .63cqw #070509,0 0 0 .45cqw #51000e,0 0 2.5cqw #ff0029,0 0 5cqw #ff0c3555;
 }
 p{color:#c6cccf;margin:1.4vmin 0 0}
-footer{border-top:1px solid #444b4d;padding-top:14px}#start{background:#ffcb4e;color:#171714;padding:0 2.3em;font-size:1.2rem;min-height:52px}#start:disabled{background:#3b4144;color:#c9cece;cursor:default}#round{font:700 1rem ui-monospace,monospace;color:#e1ddcd}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){
+footer{border-top:1px solid #444b4d;padding-top:14px}#prompt {
+  color:#ffcf56;
+  font-size:clamp(14px,4.6cqw,38px);
+  font-weight:750;
+  line-height:1.15;
+  white-space:nowrap;
+  animation:blink 1.45s ease-in-out infinite;
+}
+@keyframes blink { 50% { opacity:.22 } }
+@media (prefers-reduced-motion:reduce) {
+  #prompt { animation:none }
+}
+#round{font:700 1rem ui-monospace,monospace;color:#e1ddcd}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){
   main{padding:4px 3vw;gap:4px}
   header,footer{padding-block:2px;border:0}
-  #start{min-height:44px}
   #hint{display:none}
 }
 header{flex-wrap:wrap}
@@ -75,7 +87,7 @@ header{flex-wrap:wrap}
 .music-bar button{background:#2c3437;color:#ffcb4e;width:44px;flex:none}.music-bar input{min-width:40px;flex:1;accent-color:#ffcb4e;height:36px}.music-bar output{color:#dde2e3;font:14px ui-monospace,monospace;white-space:nowrap}
 .music-bar span{white-space:nowrap;font-size:.875rem;color:#e0d9c6}
 @media(orientation:landscape) and (min-width:560px){header{flex-wrap:nowrap}.music-bar{order:0;flex:1 1 auto;max-width:540px}}
-</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><button id="sound" aria-pressed="true">신호음 켜짐</button></header><section><div class="sky"><div class="gantry"><div class="board"><h1 id="state" aria-live="polite">출발 준비</h1></div><div class="rack" aria-hidden="true"></div></div></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span><button id="start">경주 시작</button></footer></main>
+</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><button id="sound" aria-pressed="true">신호음 켜짐</button></header><section><div class="sky"><div class="gantry"><div class="board"><h1 id="state" aria-live="polite">출발 준비</h1><span id="prompt" role="button" tabindex="0">화면을 눌러주세요</span></div><div class="rack" aria-hidden="true"></div></div></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span></footer></main>
 <script>
 const get=id=>document.getElementById(id);
 const theme = get('theme');
@@ -175,8 +187,62 @@ function unlock() {
 }
 get('sound').onclick=()=>{enabled=!enabled;if(enabled)unlock();else if(output)output.gain.value=0;get('sound').setAttribute('aria-pressed',String(enabled));get('sound').textContent=enabled?'신호음 켜짐':'신호음 꺼짐'};
 function clearLights(){lamps.forEach(pod=>pod.classList.remove('lit'))}
-function step(i){if(i===5){clearLights();get('state').textContent='출발!';get('state').className='go';get('hint').textContent='자동차를 달려 주세요!';tone(1100,.55);running=false;get('start').disabled=false;get('start').textContent='다시 경주';return}
-lamps[i].classList.add('lit');tone(550,.13);timer=setTimeout(()=>step(i+1),i===4?800+Math.random()*1700:1000)}
-get('start').onclick=()=>{if(running)return;running=true;if(firstRace){firstRace=false;if(theme.paused && !musicTouched)playMusic();}if(enabled)unlock();race++;get('round').textContent='RACE '+String(race).padStart(2,'0');get('start').disabled=true;get('start').textContent='신호 진행 중';get('state').className='';get('state').textContent='준비…';get('hint').textContent='빨간불이 모두 꺼지면 출발하세요.';timer=setTimeout(() => step(0), 2000)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){clearTimeout(timer);clearLights();running=false;race--;get('state').textContent='출발 준비';get('hint').textContent='버튼을 눌러 신호를 다시 시작하세요.';get('start').disabled=false;get('start').textContent='경주 시작'}});
+const promptText = get('prompt');
+const state = get('state');
+const hint = get('hint');
+
+function step(i) {
+  if (i === lamps.length) {
+    clearLights();
+    state.textContent = '출발!';
+    state.className = 'go';
+    hint.textContent = '자동차를 달려 주세요!';
+    tone(1100, .55);
+    running = false;
+    promptText.hidden = false;
+    return;
+  }
+  lamps[i].classList.add('lit');
+  tone(550, .13);
+  const delay = i === lamps.length - 1 ? 800 + Math.random() * 1700 : 1000;
+  timer = setTimeout(() => step(i + 1), delay);
+}
+
+function startRace() {
+  if (running) return;
+  running = true;
+  promptText.hidden = true;
+  if (firstRace) {
+    firstRace = false;
+    if (theme.paused && !musicTouched) playMusic();
+  }
+  if (enabled) unlock();
+  race++;
+  get('round').textContent = 'RACE ' + String(race).padStart(2, '0');
+  state.className = '';
+  state.textContent = '준비…';
+  hint.textContent = '빨간불이 모두 꺼지면 출발하세요.';
+  timer = setTimeout(() => step(0), 2000);
+}
+
+document.addEventListener('click', event => {
+  if (event.target.closest('.music-bar, button, input')) return;
+  startRace();
+});
+document.addEventListener('keydown', event => {
+  if (event.repeat || !['Enter', ' '].includes(event.key)) return;
+  if (event.target !== promptText && event.target !== document.body) return;
+  event.preventDefault();
+  startRace();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || !running) return;
+  clearTimeout(timer);
+  clearLights();
+  running = false;
+  race--;
+  state.textContent = '출발 준비';
+  promptText.hidden = false;
+  hint.textContent = '자동차를 출발선에 나란히 놓으세요.';
+});
 </script></html>

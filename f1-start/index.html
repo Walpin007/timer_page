@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="180x180" href="./race-icon.png">
 <title>작은 그랑프리 | 스타트 라이트</title>
 <style>
-*{box-sizing:border-box}body{margin:0;cursor:pointer;touch-action:manipulation;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
+*{box-sizing:border-box}body{margin:0;cursor:pointer;touch-action:manipulation;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound,#options{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
 .sky {
   position:relative;
   display:grid;
@@ -82,14 +82,89 @@ footer{border-top:1px solid #444b4d;padding-top:14px}#prompt {
   header,footer{padding-block:2px;border:0}
   #hint{display:none}
 }
-header{flex-wrap:wrap}
+header{flex-wrap:wrap;gap:8px}
+.tools {display:flex;gap:6px}
+#options {padding:0;width:44px;font-size:23px}
+#settings {
+  color:#faf9f4;background:#191e22;border:1px solid #495158;
+  width:min(340px,90vw);padding:20px;border-radius:16px;cursor:auto;
+}
+#settings::backdrop {background:#0009}
+#settings form {display:flex;justify-content:space-between;align-items:center}
+#settings h2 {margin:0;font-size:1.25rem}
+#settings button {background:#30383d;color:white;width:44px;font-size:1.25rem}
+#settings #update {width:100%;background:#ffcb4e;color:#171714;font-size:1rem;margin-top:16px}
+#update:disabled {opacity:.65;cursor:wait}
+#feedback {display:block;margin-top:12px;color:#dee4e7}
+#feedback:empty {display:none}
+@media(max-width:360px),(orientation:landscape) and (max-width:660px){
+  .flag{display:none}
+  #sound{padding:0 7px;font-size:14px}
+  .music-bar{gap:5px}
+}
 .music-bar{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 100%;order:3}
 .music-bar button{background:#2c3437;color:#ffcb4e;width:44px;flex:none}.music-bar input{min-width:40px;flex:1;accent-color:#ffcb4e;height:36px}.music-bar output{color:#dde2e3;font:14px ui-monospace,monospace;white-space:nowrap}
 .music-bar span{white-space:nowrap;font-size:.875rem;color:#e0d9c6}
 @media(orientation:landscape) and (min-width:560px){header{flex-wrap:nowrap}.music-bar{order:0;flex:1 1 auto;max-width:540px}}
-</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><button id="sound" aria-pressed="true">신호음 켜짐</button></header><section><div class="sky"><div class="gantry"><div class="board"><h1 id="state" aria-live="polite">출발 준비</h1><span id="prompt" role="button" tabindex="0">화면을 눌러주세요</span></div><div class="rack" aria-hidden="true"></div></div></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span></footer></main>
+</style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><div class="tools"><button id="sound" aria-pressed="true">신호음 켜짐</button>
+<button id="options" aria-label="옵션" aria-haspopup="dialog">⚙︎</button></div></header><section><div class="sky"><div class="gantry"><div class="board"><h1 id="state" aria-live="polite">출발 준비</h1><span id="prompt" role="button" tabindex="0">화면을 눌러주세요</span></div><div class="rack" aria-hidden="true"></div></div></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span></footer></main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">옵션</h2>
+    <button aria-label="닫기">×</button>
+  </form>
+  <button id="update">버전 업데이트</button>
+  <output id="feedback" role="status"></output>
+</dialog>
 <script>
 const get=id=>document.getElementById(id);
+const settings = get('settings');
+const update = get('update');
+const feedback = get('feedback');
+
+// Capture the original page before race and audio controls change its markup.
+function pageSource(doc) {
+  return ['head', 'main', 'dialog', 'script'].map(selector =>
+    doc.querySelector(selector)?.outerHTML
+  ).join('\n');
+}
+const initialSource = pageSource(document);
+get('options').onclick = () => {
+  feedback.textContent = '';
+  settings.showModal();
+};
+
+update.onclick = async () => {
+  update.disabled = true;
+  feedback.textContent = '최신 버전을 확인하고 있습니다.';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  settings.onclose = () => controller.abort();
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('refresh', Date.now());
+    const response = await fetch(url, { cache:'no-store', signal:controller.signal });
+    if (!response.ok) throw new Error('Update unavailable');
+    const latest = new DOMParser().parseFromString(await response.text(), 'text/html');
+    if (!latest.querySelector('#state') || !latest.querySelector('.rack')) {
+      throw new Error('Invalid start page');
+    }
+    if (!settings.open) return;
+    if (pageSource(latest) === initialSource) {
+      feedback.textContent = '이미 최신 버전입니다.';
+      return;
+    }
+    feedback.textContent = '새 버전을 불러옵니다.';
+    location.replace(url.href);
+  } catch {
+    feedback.textContent = '업데이트를 확인할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.';
+  } finally {
+    clearTimeout(timeout);
+    settings.onclose = null;
+    update.disabled = false;
+  }
+};
+
 const theme = get('theme');
 let firstRace = true;
 let musicTouched = false;
@@ -209,7 +284,7 @@ function step(i) {
 }
 
 function startRace() {
-  if (running) return;
+  if (running || settings.open) return;
   running = true;
   promptText.hidden = true;
   if (firstRace) {
@@ -226,7 +301,7 @@ function startRace() {
 }
 
 document.addEventListener('click', event => {
-  if (event.target.closest('.music-bar, button, input')) return;
+  if (event.target.closest('.music-bar, button, input, dialog')) return;
   startRace();
 });
 document.addEventListener('keydown', event => {

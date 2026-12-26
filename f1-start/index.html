@@ -8,7 +8,8 @@
 *{box-sizing:border-box}body{margin:0;cursor:pointer;touch-action:manipulation;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header {
   background:#111820ed;
   border-radius:14px;
-  padding:6px 12px;
+  --control-height:28px;
+  padding:4px 12px;
   font-weight:800;
   flex-wrap:wrap;
   gap:8px;
@@ -16,7 +17,25 @@
 @media (orientation:landscape) {
   header {width:80%; justify-self:center}
   .sky {--signal-scale:0.94}
-}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound,#options{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
+}.flag{display:inline-block;width:24px;height:14px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px}
+header button {
+  position:relative;
+  display:grid;
+  place-items:center;
+  height:var(--control-height);
+  padding:0;
+  border-radius:7px;
+  font-size:14px;
+  line-height:1;
+}
+header button::after {
+  content:"";
+  position:absolute;
+  inset:-6px -2px;
+}
+#sound,#options{background:#272d31;color:white}
+#sound{padding:0 9px}
+section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
 .sky {
   position:relative;
   display:grid;
@@ -91,11 +110,13 @@ footer{border-top:1px solid #444b4d;padding-top:14px}#prompt {
 #round{font:700 1rem ui-monospace,monospace;color:#e1ddcd}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){
   main{padding:4px 3vw;gap:4px}
   header,footer{padding-block:2px;border:0}
+  /* Keep the extra space above and below the lights inside the sky. */
+  .sky {padding-block:8px}
   #hint{display:none}
 }
 
 .tools {display:flex;gap:6px}
-#options {padding:0;width:44px;font-size:23px}
+#options {width:var(--control-height);font-size:16px}
 #settings {
   color:#faf9f4;background:#191e22;border:1px solid #495158;
   width:min(340px,90vw);padding:20px;border-radius:16px;cursor:auto;
@@ -103,7 +124,7 @@ footer{border-top:1px solid #444b4d;padding-top:14px}#prompt {
 #settings::backdrop {background:#0009}
 #settings form {display:flex;justify-content:space-between;align-items:center}
 #settings h2 {margin:0;font-size:1.25rem}
-#settings button {background:#30383d;color:white;width:44px;font-size:1.25rem}
+#settings button {background:#30383d;color:white;width:44px;min-height:44px;font-size:1.25rem}
 #settings #update {width:100%;background:#ffcb4e;color:#171714;font-size:1rem;margin-top:16px}
 #update:disabled {opacity:.65;cursor:wait}
 #feedback {display:block;margin-top:12px;color:#dee4e7}
@@ -114,7 +135,7 @@ footer{border-top:1px solid #444b4d;padding-top:14px}#prompt {
   header .music-bar{gap:5px}
 }
 .music-bar{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 100%;order:3}
-.music-bar button{background:#2c3437;color:#ffcb4e;width:44px;flex:none}.music-bar input{min-width:40px;flex:1;accent-color:#ffcb4e;height:36px}.music-bar output{color:#dde2e3;font:14px ui-monospace,monospace;white-space:nowrap}
+.music-bar button{background:#2c3437;color:#ffcb4e;width:var(--control-height);flex:none}.music-bar input{min-width:40px;flex:1;accent-color:#ffcb4e;height:var(--control-height);margin-block:0}.music-bar output{color:#dde2e3;font:14px ui-monospace,monospace;white-space:nowrap}
 .music-bar span{white-space:nowrap;font-size:.875rem;color:#e0d9c6}
 @media(orientation:landscape) and (max-width:660px){
   #track-title{display:none}

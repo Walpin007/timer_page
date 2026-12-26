@@ -1,20 +1,29 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131719"><meta name="apple-mobile-web-app-capable" content="yes">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#466d91"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="작은 그랑프리">
 <link rel="apple-touch-icon" sizes="180x180" href="./race-icon.png">
 <link rel="icon" type="image/png" sizes="180x180" href="./race-icon.png">
 <title>작은 그랑프리 | 스타트 라이트</title>
 <style>
-*{box-sizing:border-box}body{margin:0;cursor:pointer;touch-action:manipulation;background:#15191c;color:#faf9f4;font:1rem system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #444b4d;padding-bottom:12px;font-weight:800}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound,#options{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
+*{box-sizing:border-box}body{margin:0;cursor:pointer;touch-action:manipulation;overflow-x:clip;
+  background:radial-gradient(ellipse at 10% 90%,#eef4f6aa,transparent 45%),
+    radial-gradient(ellipse at 95% 28%,#cedde499,transparent 46%),
+    linear-gradient(#466d91,#86aecb 67%,#b7ccda);
+  color:#faf9f4;font:1rem system-ui,sans-serif}main{overflow:clip;min-height:100svh;display:grid;grid-template-rows:auto minmax(160px,1fr) auto;max-width:1200px;margin:auto;padding:clamp(14px,4vmin,46px);gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header {
+  background:#111820ed;
+  border-radius:14px;
+  padding:6px 12px;
+  font-weight:800;
+  flex-wrap:wrap;
+  gap:8px;
+}
+@media (orientation:landscape) {
+  header {width:80%; justify-self:center}
+}.flag{display:inline-block;width:32px;height:19px;vertical-align:middle;transform:skew(-12deg);margin-right:8px;background:repeating-conic-gradient(#eee 0 25%,transparent 0 50%) 0/12px 12px}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;min-height:44px}#sound,#options{background:#272d31;color:white;padding:0 14px}section { text-align:center; min-width:0; align-self:stretch; display:grid; grid-template-rows:1fr auto; }
 .sky {
   position:relative;
   display:grid;
   place-items:center;
-  overflow:hidden;
-  border-radius:12px;
-  background:radial-gradient(ellipse at 10% 90%,#eef4f6aa,transparent 45%),
-    radial-gradient(ellipse at 95% 28%,#cedde499,transparent 46%),
-    linear-gradient(#466d91,#86aecb 67%,#b7ccda);
   container-type:size;
   min-height:160px;
 }
@@ -64,10 +73,10 @@
   background:radial-gradient(#ffb09f 22%,transparent 34%) 0 0 / .8cqw .8cqw,radial-gradient(#ff495a 28%,#ff0929 60%,#9f0010 72%);
   box-shadow:0 -.55cqw 0 .63cqw #070509,0 0 0 .45cqw #51000e,0 0 2.5cqw #ff0029,0 0 5cqw #ff0c3555;
 }
-p{color:#c6cccf;margin:1.4vmin 0 0}
-footer{border-top:1px solid #444b4d;padding-top:14px}#prompt {
+p{color:#132537;font-weight:650;margin:1.4vmin 0 0}
+footer{padding-top:15px}#prompt {
   color:#ffcf56;
-  font-size:clamp(14px,4.6cqw,38px);
+  font-size:calc(clamp(14px, 4.6cqw, 38px) - 2pt);
   font-weight:750;
   line-height:1.15;
   white-space:nowrap;
@@ -77,12 +86,12 @@ footer{border-top:1px solid #444b4d;padding-top:14px}#prompt {
 @media (prefers-reduced-motion:reduce) {
   #prompt { animation:none }
 }
-#round{font:700 1rem ui-monospace,monospace;color:#e1ddcd}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){
+#round{font:700 1rem ui-monospace,monospace;color:#132537}.go{color:#ffcb4e}@media(orientation:landscape) and (max-height:550px){
   main{padding:4px 3vw;gap:4px}
   header,footer{padding-block:2px;border:0}
   #hint{display:none}
 }
-header{flex-wrap:wrap;gap:8px}
+
 .tools {display:flex;gap:6px}
 #options {padding:0;width:44px;font-size:23px}
 #settings {
@@ -97,15 +106,18 @@ header{flex-wrap:wrap;gap:8px}
 #update:disabled {opacity:.65;cursor:wait}
 #feedback {display:block;margin-top:12px;color:#dee4e7}
 #feedback:empty {display:none}
-@media(max-width:360px),(orientation:landscape) and (max-width:660px){
+@media(max-width:360px),(orientation:landscape) and (max-width:760px){
   .flag{display:none}
   #sound{padding:0 7px;font-size:14px}
-  .music-bar{gap:5px}
+  header .music-bar{gap:5px}
 }
 .music-bar{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 100%;order:3}
 .music-bar button{background:#2c3437;color:#ffcb4e;width:44px;flex:none}.music-bar input{min-width:40px;flex:1;accent-color:#ffcb4e;height:36px}.music-bar output{color:#dde2e3;font:14px ui-monospace,monospace;white-space:nowrap}
 .music-bar span{white-space:nowrap;font-size:.875rem;color:#e0d9c6}
-@media(orientation:landscape) and (min-width:560px){header{flex-wrap:nowrap}.music-bar{order:0;flex:1 1 auto;max-width:540px}}
+@media(orientation:landscape) and (max-width:660px){
+  #track-title{display:none}
+}
+@media(orientation:landscape) and (min-width:560px){header{flex-wrap:nowrap;white-space:nowrap}.music-bar{order:0;flex:1 1 auto;max-width:540px}}
 </style><main><header><span><i class="flag"></i>작은 그랑프리</span><div class="music-bar"><button type="button" id="play-theme" aria-label="레이싱 테마 재생">▶</button><span id="track-title">레이싱 테마 1</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="배경음악 재생 위치" disabled><output id="clock">0:00</output><audio id="theme" aria-labelledby="track-title" src="./racing-theme.mp3" preload="metadata"></audio></div><div class="tools"><button id="sound" aria-pressed="true">신호음 켜짐</button>
 <button id="options" aria-label="옵션" aria-haspopup="dialog">⚙︎</button></div></header><section><div class="sky"><div class="gantry"><div class="board"><h1 id="state" aria-live="polite">출발 준비</h1><span id="prompt" role="button" tabindex="0">화면을 눌러주세요</span></div><div class="rack" aria-hidden="true"></div></div></div><p id="hint">자동차를 출발선에 나란히 놓으세요.</p></section><footer><span id="round">RACE 01</span></footer></main>
 <dialog id="settings" aria-labelledby="settings-title">
